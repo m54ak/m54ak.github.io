@@ -41,7 +41,8 @@
   .bleed{position:relative; left:50%; transform:translateX(-50%); width:min(1320px, 92vw);}
 
   /* NAV */
-  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.72); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,0.06);}
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.6); -webkit-backdrop-filter:saturate(180%) blur(22px); backdrop-filter:saturate(180%) blur(22px); border-bottom:1px solid rgba(0,0,0,0.07);}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){header.nav{background:rgba(255,255,255,0.95);}}
   .nav-inner{display:flex; align-items:center; justify-content:space-between; max-width:1080px; margin:0 auto; padding:16px 32px;}
   @media(max-width:640px){.nav-inner{padding:14px 22px;}}
   .wordmark{font-weight:600; font-size:17px; letter-spacing:-0.01em;}
@@ -132,7 +133,7 @@
   .lock-error{font-size:13px; color:#C0392B; margin-top:16px; display:none;}
   .locked-content{display:none;}
   .locked-content.unlocked{display:block;}
-  .pw-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .pw-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
   @media(max-width:760px){.pw-cards{grid-template-columns:1fr;}}
   .pw-card{display:flex; flex-direction:column; padding:30px 26px; min-height:250px; background:var(--paper); border-radius:var(--r); color:var(--ink); transition:transform .25s ease, box-shadow .25s ease;}
   .pw-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
@@ -315,12 +316,13 @@
         </div>
         <div class="proj-cap">
           <div class="client">Tron Future · Golden Pin Award 2025</div>
-          <h3>Anti-Drone System<br>(T. Jammer)</h3>
+          <h3>Anti-Drone System</h3>
           <div class="proj-desc">
             <p>Redefined the form language of defense hardware around "radical simplicity" — softening rigid lines and adding ergonomic tactile handles to give it a calm, high-end commercial presence. Winner of the 2025 Golden Pin Design Award.</p>
             <p>Starting from real field use, developed CMF and surface finishes that balance premium feel with durability, keeping a consistent look and touch even in harsh outdoor conditions.</p>
           </div>
           <div class="proj-tags"><span class="pill">CMF</span><span class="pill">Weathering Engineering</span><span class="pill">Golden Pin Award 2025</span></div>
+          <a class="proj-link" href="projects/anti-drone-en.html">View case</a>
         </div>
       </article>
 
@@ -477,12 +479,12 @@
   <!-- PROTECTED -->
   <section class="sec-tint" style="padding-top:clamp(56px,8vw,96px);">
     <div class="wrap">
-      <h2 class="sec-title">Protected Work</h2>
-      <p class="sec-intro">Some projects are under NDA and can't be shown publicly online; full details are presented in person during interviews.</p>
+      <h2 class="sec-title">More Work</h2>
+      <p class="sec-intro">Some related projects are under NDA and can't be shown publicly online — they're presented in person during interviews. Feel free to reach out or ask to see more in conversation.</p>
     </div>
   </section>
 
-  <!-- CONTACT -->
+<!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
       <h2 class="contact-title">Let's bridge design and manufacturing — together.</h2>
@@ -525,18 +527,6 @@
   }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
 
-  const LOCKED_PASSWORD = '4331';
-  function checkLockedPw(){
-    const input = document.getElementById('lockedPw');
-    const err = document.getElementById('lockedErr');
-    if(input.value === LOCKED_PASSWORD){
-      document.getElementById('lockGate').style.display = 'none';
-      document.getElementById('lockedContent').classList.add('unlocked');
-      err.style.display = 'none';
-    } else {
-      err.style.display = 'block';
-    }
-  }
 </script>
 
 </body>

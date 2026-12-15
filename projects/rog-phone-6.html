@@ -24,7 +24,8 @@
   .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
   @media(max-width:640px){.wrap{padding:0 22px;}}
 
-  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.72); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,0.06);}
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.6); -webkit-backdrop-filter:saturate(180%) blur(22px); backdrop-filter:saturate(180%) blur(22px); border-bottom:1px solid rgba(0,0,0,0.07);}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){header.nav{background:rgba(255,255,255,0.95);}}
   .nav-inner{display:flex; align-items:center; justify-content:space-between; max-width:1080px; margin:0 auto; padding:16px 32px;}
   @media(max-width:640px){.nav-inner{padding:14px 22px;}}
   .wordmark{font-weight:600; font-size:17px; letter-spacing:-0.01em;}

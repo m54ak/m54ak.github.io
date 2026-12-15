@@ -41,7 +41,8 @@
   .bleed{position:relative; left:50%; transform:translateX(-50%); width:min(1320px, 92vw);}
 
   /* NAV */
-  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.72); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,0.06);}
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.6); -webkit-backdrop-filter:saturate(180%) blur(22px); backdrop-filter:saturate(180%) blur(22px); border-bottom:1px solid rgba(0,0,0,0.07);}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){header.nav{background:rgba(255,255,255,0.95);}}
   .nav-inner{display:flex; align-items:center; justify-content:space-between; max-width:1080px; margin:0 auto; padding:16px 32px;}
   @media(max-width:640px){.nav-inner{padding:14px 22px;}}
   .wordmark{font-weight:600; font-size:17px; letter-spacing:-0.01em;}
@@ -136,7 +137,7 @@
   .lock-error{font-size:13px; color:#C0392B; margin-top:16px; display:none;}
   .locked-content{display:none;}
   .locked-content.unlocked{display:block;}
-  .pw-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .pw-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
   @media(max-width:760px){.pw-cards{grid-template-columns:1fr;}}
   .pw-card{display:flex; flex-direction:column; padding:30px 26px; min-height:250px; background:var(--mist); border-radius:var(--r); color:var(--ink); transition:transform .25s ease, box-shadow .25s ease;}
   .pw-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
@@ -320,12 +321,13 @@
         </div>
         <div class="proj-cap">
           <div class="client">Tron Future · 金點設計獎 2025</div>
-          <h3>Anti-Drone System<br>(T. Jammer)</h3>
+          <h3>Anti-Drone System</h3>
           <div class="proj-desc">
             <p>以「化繁為簡」重新定義軍工硬體的造型語言,收斂剛直線條、導入符合人因的觸覺把手,塑造沉穩而高階的商用氣質 —— 榮獲 2025 金點設計獎。</p>
             <p>從實地使用情境出發,發展兼顧質感與耐候的 CMF 與表面處理,讓產品在嚴苛戶外環境下仍維持一致的外觀與手感。</p>
           </div>
           <div class="proj-tags"><span class="pill">CMF</span><span class="pill">耐候工程</span><span class="pill">金點設計獎 2025</span></div>
+          <a class="proj-link" href="projects/anti-drone.html">查看案例</a>
         </div>
       </article>
 
@@ -482,12 +484,12 @@
   <!-- PROTECTED -->
   <section class="sec-tint" style="padding-top:clamp(56px,8vw,96px);">
     <div class="wrap">
-      <h2 class="sec-title">受保護作品</h2>
-      <p class="sec-intro">部分專案受保密協議(NDA)限制,無法於線上公開展示;完整內容將於面試時親自呈現。</p>
+      <h2 class="sec-title">更多作品</h2>
+      <p class="sec-intro">部分相關作品受保密協議(NDA)限制,無法於線上公開展示,僅於面試時親自呈現。如需了解,歡迎來信或於面談中深入交流。</p>
     </div>
   </section>
 
-  <!-- CONTACT -->
+<!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
       <h2 class="contact-title">Let's bridge design and manufacturing — together.</h2>
@@ -530,18 +532,6 @@
   }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
 
-  const LOCKED_PASSWORD = '4331';
-  function checkLockedPw(){
-    const input = document.getElementById('lockedPw');
-    const err = document.getElementById('lockedErr');
-    if(input.value === LOCKED_PASSWORD){
-      document.getElementById('lockGate').style.display = 'none';
-      document.getElementById('lockedContent').classList.add('unlocked');
-      err.style.display = 'none';
-    } else {
-      err.style.display = 'block';
-    }
-  }
 </script>
 
 </body>

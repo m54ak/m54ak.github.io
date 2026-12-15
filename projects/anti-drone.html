@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Anti-Drone System — Kuo Kai Liao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF; --mist:#F5F5F7; --ink:#1D1D1F; --slate:#6E6E73; --hair:#D2D2D7;
+    --sans:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --r:18px; --shadow:0 14px 44px rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-size:17px;}
+  ::selection{background:var(--ink); color:var(--paper);}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 22px;}}
+
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.6); -webkit-backdrop-filter:saturate(180%) blur(22px); backdrop-filter:saturate(180%) blur(22px); border-bottom:1px solid rgba(0,0,0,0.07);}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){header.nav{background:rgba(255,255,255,0.95);}}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; max-width:1080px; margin:0 auto; padding:16px 32px;}
+  @media(max-width:640px){.nav-inner{padding:14px 22px;}}
+  .wordmark{font-weight:600; font-size:17px; letter-spacing:-0.01em;}
+  .nav-right{display:flex; align-items:center; gap:30px;}
+  .nav-links{display:flex; gap:28px; font-size:15px;}
+  .nav-links a{color:var(--slate); transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .lang-toggle{display:flex; align-items:center; gap:9px; font-size:14px;}
+  .lang-toggle a{color:var(--hair); transition:color .2s;}
+  .lang-toggle a:hover{color:var(--slate);}
+  .lang-toggle a.lt-active{color:var(--ink);}
+  .lang-toggle .lt-sep{color:var(--hair);}
+  @media(max-width:700px){.nav-links{display:none;}}
+
+  .breadcrumb{padding:34px 0 0; font-size:14px; color:var(--slate);}
+  .breadcrumb a{transition:color .2s;}
+  .breadcrumb a:hover{color:var(--ink);}
+  .breadcrumb .sep{margin:0 9px; color:var(--hair);}
+
+  .p-hero{padding:34px 0 clamp(40px,6vw,64px); border-bottom:1px solid var(--hair);}
+  .p-kicker{font-size:14px; color:var(--slate); margin-bottom:20px;}
+  h1.p-title{font-weight:600; letter-spacing:-0.03em; font-size:clamp(44px,8vw,92px); line-height:1.0;}
+  .p-client{margin-top:20px; font-size:17px; color:var(--slate);}
+  .p-meta{margin-top:48px; display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--ink);}
+  @media(max-width:720px){.p-meta{grid-template-columns:repeat(2,1fr);}}
+  .p-meta .cell{padding:18px 20px 18px 0; border-right:1px solid var(--hair);}
+  .p-meta .cell:last-child{border-right:none;}
+  @media(max-width:720px){.p-meta .cell:nth-child(2){border-right:none;}}
+  .p-meta .k{font-size:12px; letter-spacing:0.02em; color:var(--slate); text-transform:uppercase;}
+  .p-meta .v{font-weight:600; font-size:16px; margin-top:7px; letter-spacing:-0.01em;}
+
+  .nda-banner{margin:clamp(40px,6vw,56px) 0 0; background:var(--mist); border-radius:14px; padding:18px 22px; display:flex; gap:12px; align-items:flex-start; font-size:14px; color:#555; line-height:1.65;}
+  .nda-banner .icon{font-size:18px; flex-shrink:0;}
+
+  .intro{padding:clamp(48px,7vw,80px) 0 0; max-width:680px;}
+  .intro p{font-size:17px; color:#3a3a3c; line-height:1.72;}
+  .intro strong{font-weight:600; color:var(--ink);}
+
+  .full-figure{margin-top:clamp(40px,6vw,56px);}
+  .full-figure img{width:100%; height:auto; border-radius:var(--r); box-shadow:var(--shadow); background:var(--mist);}
+
+  .p-footer{margin-top:clamp(64px,9vw,104px); padding:48px 0; border-top:1px solid var(--hair); display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;}
+  .p-footer a{font-size:15px; color:var(--ink); border-bottom:1px solid var(--hair); padding-bottom:3px; transition:border-color .2s;}
+  .p-footer a:hover{border-color:var(--ink);}
+  footer{padding:28px 0 48px; display:flex; justify-content:space-between; font-size:13px; color:var(--slate); flex-wrap:wrap; gap:8px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="wordmark">Kuo Kai Liao</a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#expertise">Expertise</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="lang-toggle"><a class="lt-active" href="anti-drone.html">中文</a><span class="lt-sep">|</span><a href="anti-drone-en.html">EN</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="breadcrumb"><a href="../index.html#work">Selected Work</a><span class="sep">/</span><span>Anti-Drone System</span></div>
+
+  <section class="p-hero">
+    <div class="p-kicker">Tron Future · 金點設計獎 2025</div>
+    <h1 class="p-title">Anti-Drone System</h1>
+    <div class="p-client">Tron Future · T.Jammer / T.Radar</div>
+    <div class="p-meta">
+      <div class="cell"><div class="k">產品類型</div><div class="v">反無人機系統</div></div>
+      <div class="cell"><div class="k">客戶</div><div class="v">Tron Future</div></div>
+      <div class="cell"><div class="k">角色</div><div class="v">工業設計 (ID)</div></div>
+      <div class="cell"><div class="k">榮譽</div><div class="v">金點設計獎 2025</div></div>
+    </div>
+    <div class="nda-banner">
+      <span class="icon">🔒</span>
+      <span>本專案屬國防／軍工應用,基於保密規範,此處僅呈現產品<strong>外觀設計</strong>;內部架構、技術原理與實際部署脈絡無法對外揭露。</span>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p>Anti-Drone System 是為 Tron Future 打造的反無人機硬體(T.Jammer / T.Radar)。設計以<strong>「化繁為簡」</strong>重新定義軍工硬體的造型語言 —— 收斂剛直線條、導入符合人因的觸覺把手,並以耐候 CMF 與鏡面不鏽鋼鋪陳沉穩而高階的商用氣質。榮獲 2025 金點設計獎。</p>
+  </section>
+
+  <div class="full-figure">
+    <img src="images/anti-drone-full.jpg" alt="Anti-Drone System — T.Jammer / T.Radar 外觀設計">
+  </div>
+
+  <div class="p-footer">
+    <a href="../index.html#work">← 返回作品集</a>
+    <a href="../index.html#contact">聯絡我 →</a>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <div>© 2026 Kuo Kai Liao</div>
+    <div>Taipei, Taiwan</div>
+  </footer>
+</div>
+
+</body>
+</html>
